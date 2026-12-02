@@ -1,0 +1,9 @@
+# Dataset split policy
+
+Roles are `DEVELOPMENT`, `VALIDATION`, `LOCKED_FINAL` and `UNASSIGNED`. Use development for iterative work, validation for controlled comparisons and locked final for a recorded evaluation after tuning. Run `python -m app.dataset split` without configuration to write an unassigned manifest.
+
+The CLI links verified specimen and session associations transitively, along with byte-identical, decoded-pixel-identical, and independently reviewed related-image groups. Each linked component is indivisible. Every member must be decoded and have a verified identity to make the component eligible. Review visually similar pairs before assigning the related captures. An unresolved candidate relation, an incomplete specimen crosswalk or an untracked cross-session specimen can still create leakage.
+
+After review, provide `split --config "$approved_split_json"`. The private JSON object has `seed`, integer component counts `development`, `validation` and `locked_final`, and a signed `approval_record`. Choose counts after examining verified specimen and gain/variant/scene coverage. The allocator orders groups by the SHA-256 of the seed and sorted image IDs, assigns requested counts in locked-final, validation and development order, and leaves remaining groups unassigned. Counts apply to components, so image totals may differ. Review the resulting coverage before using a split. Keep the original locked manifest and reference versions in access-controlled storage. A rerun at the same destination rejects changes to an existing locked membership or its configuration.
+
+The Phase 01 inventory has no verified identities and no reviewed cross-gain pairings. The partition contains 486 unassigned captures. A leakage-controlled evaluation split still requires independent verification.
