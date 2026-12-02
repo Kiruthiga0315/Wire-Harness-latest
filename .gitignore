@@ -74,3 +74,6 @@ Thumbs.db
 
 # Factory capture manifest contains private capture identifiers
 /docs/dataset/IMAGE_DATASET_INVENTORY.md
+
+# Phase 01 private factory data and derived evidence
+/data/phase01-private/
