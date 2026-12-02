@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+.mypy_cache/
+.ruff_cache/
+.coverage
+*.tmp
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment and runtime data
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.aws/
+*.zip
+*.7z
+*.tar.gz
+*.rar
+logs/*
+!logs/.gitkeep
+data/*.db
+data/*.db-*
+data/*.sqlite*
+data/captured_images/*
+data/inspection_results/*
+data/reports/*
+data/test_images/*
+data/reference_images/*
+data/calibration/*
+data/models/*
+
+# Keep runtime directories
+!data/captured_images/.gitkeep
+!data/inspection_results/.gitkeep
+!data/reports/.gitkeep
+!data/test_images/.gitkeep
+!data/reference_images/.gitkeep
+!data/calibration/.gitkeep
+!data/models/.gitkeep
+
+# Model weights are private/controlled artifacts unless separately authorized
+*.pt
+*.pth
+*.onnx
+*.engine
+*.weights
+*.pb
+*.tflite
+*.mlmodel
+
+# Credentials and local certificates
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editors / operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.lnk
+
+# Factory capture manifest contains private capture identifiers
+/docs/dataset/IMAGE_DATASET_INVENTORY.md
